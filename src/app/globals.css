@@ -551,3 +551,50 @@ a.admin-tile:hover {
     flex-direction: column;
   }
 }
+
+/* Membership registration */
+
+.registration-name {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guild-form textarea {
+  width: 100%;
+  background: #182820;
+  border: 1px solid #78613b;
+  color: #e8dcc4;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+}
+
+.guild-form textarea:focus {
+  outline: 1px solid #c5a059;
+}
+
+.guild-form small,
+.registration-note {
+  color: #bfae90;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.registration-success {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+  color: #e8dcc4;
+  line-height: 1.6;
+}
+
+.registration-success h2 {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 480px) {
+  .registration-name {
+    grid-template-columns: 1fr;
+  }
+}

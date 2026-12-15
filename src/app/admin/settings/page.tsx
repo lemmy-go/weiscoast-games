@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import GuildShell from "@/components/guild-shell";
 import { requireAdmin } from "@/lib/auth";
-import { updateShowroom } from "./actions";
+import { updateShowroom, updateRegistration } from "./actions";
 
 async function SettingsContent() {
   const { supabase } = await requireAdmin();
@@ -52,10 +52,27 @@ async function SettingsContent() {
             <p>
               Allow customers to create accounts.
             </p>
-            <small>
-              Locked until registration and email
-              verification are implemented.
-            </small>
+            <form
+              action={updateRegistration}
+              className="admin-record-actions"
+            >
+              <input
+                type="hidden"
+                name="enabled"
+                value={String(
+                  !settings.registration_enabled
+                )}
+              />
+
+              <button
+                type="submit"
+                className="guild-button"
+              >
+                {settings.registration_enabled
+                  ? "Close Registration"
+                  : "Open Registration"}
+              </button>
+            </form>
           </article>
 
           <article className="admin-record">
