@@ -16,6 +16,22 @@ export default function LoginPage() {
 
         <LoginForm />
 
+        <div className="login-help-links">
+          <Link
+            href="/forgot-password"
+            className="guild-text-link"
+          >
+            Forgot Your Password?
+          </Link>
+
+          <Link
+            href="/resend-verification"
+            className="guild-text-link"
+          >
+            Resend Verification Email
+          </Link>
+        </div>
+
         <div className="guild-actions">
           <Link
             href="/join"
