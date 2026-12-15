@@ -245,3 +245,61 @@ a:focus-visible {
   letter-spacing: .045em;
   font-size: clamp(1.6rem, 6.5vw, 3.8rem);
 }
+
+/* Authentication forms */
+.guild-form {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 360px;
+  margin: 28px auto;
+  text-align: left;
+}
+
+.guild-form label {
+  display: grid;
+  gap: 8px;
+  color: #e8dcc4;
+  font-size: .95rem;
+}
+
+.guild-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  background: #0b1410;
+  border: 1px solid #78613b;
+  border-radius: 0;
+  color: #e8dcc4;
+  font: inherit;
+}
+
+.guild-form input:focus {
+  outline: 1px solid #c5a059;
+  border-color: #c5a059;
+}
+
+.guild-form button {
+  width: 100%;
+  cursor: pointer;
+}
+
+.guild-form button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.guild-form-error {
+  color: #e6a49b;
+  font-size: .9rem;
+}
+
+.guild-text-link {
+  color: #c5a059;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.guild-text-link:hover {
+  text-decoration: underline;
+}
