@@ -642,3 +642,37 @@ a.admin-tile:hover {
 .admin-member-email {
   overflow-wrap: anywhere;
 }
+
+
+/* Administrator email notifications */
+
+.admin-notification {
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+
+.admin-notification p {
+  margin: 6px 0;
+}
+
+.notification-status {
+  font-weight: bold;
+}
+
+.notification-sent {
+  color: #a8c9ac;
+}
+
+.notification-failed {
+  color: #e3b27c;
+}
+
+.notification-pending,
+.notification-sending {
+  color: #c5a059;
+}
+
+.admin-notification form {
+  margin-top: 14px;
+}

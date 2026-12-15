@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { processApprovalEmail } from "@/lib/email/process-approval";
+import { z } from "zod";
 
 const validStatuses = [
   "pending",
@@ -47,6 +49,36 @@ export async function updateMembership(
     throw new Error("Unable to update membership.");
   }
 
+  if (status === "approved") {
+    try {
+      await processApprovalEmail(memberId);
+    } catch {
+      console.error("Approval notification processing failed.");
+    }
+  }
+
   revalidatePath("/admin/members");
   revalidatePath("/admin");
+}
+
+
+export async function retryApprovalEmail(
+  formData: FormData
+) {
+  await requireAdmin();
+
+  const parsed = z.string().uuid().safeParse(
+    formData.get("memberId")
+  );
+
+  if (!parsed.success) {
+    throw new Error("Invalid member ID.");
+  }
+
+  try {
+    await processApprovalEmail(parsed.data, true);
+  } finally {
+    revalidatePath("/admin/members");
+    revalidatePath("/admin");
+  }
 }

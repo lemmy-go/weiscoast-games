@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import GuildShell from "@/components/guild-shell";
 import { requireAdmin } from "@/lib/auth";
-import { updateMembership } from "./actions";
+import {
+  updateMembership,
+  retryApprovalEmail,
+} from "./actions";
 
 const filters = [
   "all",
@@ -44,6 +47,34 @@ async function MembersContent({
   }
 
   const { data: members, error } = await query;
+
+  const {
+    data: notifications,
+    error: notificationsError,
+  } = await supabase
+    .from("email_notifications")
+    .select(
+      "member_id, status, attempts, sent_at, last_attempt_at"
+    )
+    .eq("notification_type", "membership_approved");
+
+  type ApprovalNotification = {
+    member_id: string;
+    status: string;
+    attempts: number;
+    sent_at: string | null;
+    last_attempt_at: string | null;
+  };
+
+  const notificationMap =
+    new Map<string, ApprovalNotification>(
+      ((notifications ?? []) as ApprovalNotification[])
+        .map((notification) => [
+          notification.member_id,
+          notification,
+        ])
+    );
+
 
   const {
     data: contacts,
@@ -104,6 +135,12 @@ async function MembersContent({
       {contactsError && (
         <p className="guild-form-error" role="alert">
           Unable to load member email information.
+        </p>
+      )}
+
+      {notificationsError && (
+        <p className="guild-form-error" role="alert">
+          Unable to load email notification statuses.
         </p>
       )}
 
@@ -213,6 +250,75 @@ async function MembersContent({
                 Save Status
               </button>
             </form>
+
+            {notificationMap.has(member.id) && (
+              <div className="admin-notification">
+                <p className={
+                  `notification-status notification-${
+                    notificationMap.get(member.id)?.status
+                  }`
+                }>
+                  Approval email: {
+                    notificationMap.get(member.id)?.status === "sending"
+                      ? "Sending or awaiting review"
+                      : capitalize(
+                          notificationMap.get(member.id)?.status
+                          || "Unknown"
+                        )
+                  }
+                </p>
+
+                <p>
+                  Sending attempts: {
+                    notificationMap.get(member.id)?.attempts
+                  }
+                </p>
+
+                {notificationMap.get(member.id)?.sent_at && (
+                  <p>
+                    Sent: {
+                      new Date(
+                        notificationMap.get(member.id)!.sent_at!
+                      ).toLocaleString("en-US", {
+                        timeZone: "America/Los_Angeles",
+                      })
+                    }
+                  </p>
+                )}
+
+                {notificationMap.get(member.id)?.status === "sending" && (
+                  <p className="guild-note">
+                    If this status persists, review email delivery
+                    before attempting another send.
+                  </p>
+                )}
+
+                {["failed", "pending"].includes(
+                  notificationMap.get(member.id)?.status || ""
+                ) &&
+                  member.membership_status === "approved" &&
+                  contactMap.get(member.id)?.email_confirmed_at && (
+                    <form action={retryApprovalEmail}>
+                      <input
+                        type="hidden"
+                        name="memberId"
+                        value={member.id}
+                      />
+
+                      <button
+                        type="submit"
+                        className="guild-button guild-button-secondary"
+                      >
+                        {
+                          notificationMap.get(member.id)?.status === "failed"
+                            ? "Retry Notification"
+                            : "Send Notification"
+                        }
+                      </button>
+                    </form>
+                  )}
+              </div>
+            )}
           </article>
         ))}
       </div>
