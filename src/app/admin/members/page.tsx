@@ -45,6 +45,23 @@ async function MembersContent({
 
   const { data: members, error } = await query;
 
+  const {
+    data: contacts,
+    error: contactsError,
+  } = await supabase.rpc("admin_member_contacts");
+
+  type MemberContact = {
+    member_id: string;
+    email: string | null;
+    email_confirmed_at: string | null;
+  };
+
+  const contactMap = new Map<string, MemberContact>(
+    ((contacts ?? []) as MemberContact[]).map(
+      (contact) => [contact.member_id, contact]
+    )
+  );
+
   return (
     <section className="guild-panel admin-panel">
       <p className="guild-eyebrow">Administration</p>
@@ -84,6 +101,12 @@ async function MembersContent({
         </p>
       )}
 
+      {contactsError && (
+        <p className="guild-form-error" role="alert">
+          Unable to load member email information.
+        </p>
+      )}
+
       <div className="admin-records">
         {members?.map((member) => (
           <article
@@ -107,6 +130,24 @@ async function MembersContent({
                 {capitalize(member.membership_status)}
               </span>
             </div>
+
+            <p className="admin-member-email">
+              Email: {
+                contactMap.get(member.id)?.email
+                || "Unavailable"
+              }
+            </p>
+
+            <p>
+              Email verification: {
+                !contactMap.has(member.id)
+                  ? "Unavailable"
+                  : contactMap.get(member.id)
+                      ?.email_confirmed_at
+                    ? "Verified"
+                    : "Not verified"
+              }
+            </p>
 
             <p>
               Referral: {member.referral || "None"}

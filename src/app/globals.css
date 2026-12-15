@@ -635,3 +635,10 @@ a.admin-tile:hover {
 .guild-actions > form > button {
   margin: 0;
 }
+
+
+/* Administrator member contact information */
+
+.admin-member-email {
+  overflow-wrap: anywhere;
+}
