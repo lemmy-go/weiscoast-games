@@ -303,3 +303,251 @@ a:focus-visible {
 .guild-text-link:hover {
   text-decoration: underline;
 }
+
+/* Administration */
+.guild-panel.admin-panel {
+  width: min(960px, 100%);
+  max-width: 960px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.admin-stat {
+  border: 1px solid #78613b;
+  padding: 18px 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.admin-stat strong {
+  font-size: 1.8rem;
+  color: #e8dcc4;
+  font-weight: 400;
+}
+
+.admin-stat span {
+  color: #bfae90;
+  font-size: .85rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-tile {
+  display: block;
+  text-align: left;
+  padding: 22px;
+  border: 1px solid #78613b;
+  background: rgba(0, 0, 0, .12);
+  color: #c5a059;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+
+a.admin-tile:hover {
+  background: rgba(197, 160, 89, .08);
+  border-color: #c5a059;
+}
+
+.admin-tile h2 {
+  color: #e8dcc4;
+  font-size: 1.2rem;
+  margin: 12px 0 6px;
+}
+
+.admin-tile p {
+  color: #bfae90;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.admin-tile small {
+  display: block;
+  margin-top: 12px;
+  font-size: .75rem;
+  color: #bfae90;
+}
+
+.admin-tile-disabled {
+  opacity: .65;
+}
+
+.admin-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  color: #bfae90;
+  font-size: .85rem;
+  margin: 24px 0;
+}
+
+@media (max-width: 600px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tile {
+    padding: 16px;
+  }
+
+  .admin-stat span {
+    font-size: .72rem;
+  }
+}
+
+/* Membership and site management */
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.admin-filter {
+  border: 1px solid #78613b;
+  color: #bfae90;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-size: .85rem;
+}
+
+.admin-filter:hover,
+.admin-filter.active {
+  border-color: #c5a059;
+  background: rgba(197, 160, 89, .14);
+  color: #e8dcc4;
+}
+
+.admin-records {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.admin-record {
+  border: 1px solid #78613b;
+  background: rgba(0, 0, 0, .12);
+  padding: 22px;
+  text-align: left;
+}
+
+.admin-record-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-record h2 {
+  color: #e8dcc4;
+  font-size: 1.2rem;
+}
+
+.admin-record p {
+  color: #bfae90;
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+.admin-record small {
+  display: block;
+  color: #bfae90;
+  font-size: .78rem;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.member-status {
+  border: 1px solid #78613b;
+  color: #bfae90;
+  font-size: .75rem;
+  padding: 5px 10px;
+  text-transform: capitalize;
+}
+
+.status-approved {
+  border-color: #548363;
+  color: #b6d7bd;
+}
+
+.status-pending {
+  border-color: #c5a059;
+  color: #dfc58e;
+}
+
+.status-declined,
+.status-suspended {
+  border-color: #9c6565;
+  color: #e0aaaa;
+}
+
+.admin-record-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.admin-record-actions label {
+  display: grid;
+  gap: 6px;
+  color: #bfae90;
+  font-size: .8rem;
+}
+
+.admin-record-actions select {
+  background: #182820;
+  border: 1px solid #78613b;
+  color: #e8dcc4;
+  padding: 10px 14px;
+  font: inherit;
+}
+
+.admin-device {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  color: #e8dcc4;
+}
+
+.showroom-exit {
+  margin-top: 32px;
+  color: #bfae90;
+  font-size: .75rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.showroom-exit:hover {
+  color: #e8dcc4;
+}
+
+@media (max-width: 600px) {
+  .admin-record {
+    padding: 16px;
+  }
+
+  .admin-record-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

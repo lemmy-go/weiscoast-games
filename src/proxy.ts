@@ -37,5 +37,6 @@ export const config = {
     "/login",
     "/member/:path*",
     "/admin/:path*",
+    "/showroom/:path*",
   ],
 };

@@ -38,3 +38,16 @@ export async function requireAdmin() {
 
   return account;
 }
+
+export async function requireShowroom() {
+  const account = await requireAccount();
+
+  if (
+    account.profile.role !== "showroom" ||
+    account.profile.membership_status !== "approved"
+  ) {
+    redirect("/member");
+  }
+
+  return account;
+}

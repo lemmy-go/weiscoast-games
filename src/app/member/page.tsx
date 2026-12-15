@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import GuildShell from "@/components/guild-shell";
@@ -6,6 +7,13 @@ import { signOut } from "@/app/login/actions";
 
 async function MemberContent() {
   const { profile } = await requireAccount();
+
+  if (
+    profile.role === "showroom" &&
+    profile.membership_status === "approved"
+  ) {
+    redirect("/showroom");
+  }
 
   const approved =
     profile.membership_status === "approved";
